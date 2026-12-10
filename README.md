@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cakrawala Studio
 
-## Getting Started
+Landing page satu halaman untuk jasa pembuatan website usaha lokal. Dibangun dengan Next.js App Router, TypeScript, Tailwind CSS, dan `next/font`.
 
-First, run the development server:
+## Struktur proyek
+
+```text
+app/
+  globals.css
+  icon.svg
+  layout.tsx
+  page.tsx
+src/
+  components/
+    Contact.tsx
+    Footer.tsx
+    Header.tsx
+    Hero.tsx
+    Process.tsx
+    Projects.tsx
+    Services.tsx
+  data/
+    site.ts
+.env.example
+```
+
+## Menjalankan secara lokal
+
+Gunakan Node.js versi 20.9 atau lebih baru.
+
+```bash
+npm install
+```
+
+Salin `.env.example` menjadi `.env.local`, lalu ganti nilainya dengan nomor WhatsApp aktif dalam format internasional tanpa tanda `+` atau spasi. Contoh Indonesia: `6281234567890`.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Untuk memeriksa versi produksi, jalankan `npm run build`, kemudian `npm run start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua copy, navigasi, layanan, proyek, dan konfigurasi pesan WhatsApp ada di `src/data/site.ts`. Nilai nomor dibaca dari `NEXT_PUBLIC_WA_NUMBER`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy ke Vercel
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push proyek ke repository GitHub, GitLab, atau Bitbucket.
+2. Impor repository dari dashboard Vercel dan gunakan pengaturan Next.js yang terdeteksi otomatis.
+3. Tambahkan `NEXT_PUBLIC_WA_NUMBER` di **Project Settings → Environment Variables** untuk environment yang digunakan.
+4. Deploy, lalu cek tautan WhatsApp pada preview deployment. Deploy ulang setelah mengubah environment variable.
+5. Untuk domain `.web.id`, tambahkan domain dari **Settings → Domains** di Vercel. Ikuti record DNS yang ditampilkan Vercel pada panel DNS registrar tempat domain dibeli. Setelah DNS terverifikasi, jadikan domain tersebut domain utama bila diinginkan.
