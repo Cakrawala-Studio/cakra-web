@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { DM_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const headingFont = Bricolage_Grotesque({
-  variable: "--font-heading",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  variable: "--font-heading",
   display: "swap",
+  weight: ["500", "600", "700"],
 });
 
-const bodyFont = Figtree({
-  variable: "--font-body",
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  variable: "--font-body",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Cakrawala Studio — Website untuk Usaha Lokal",
+  title: "CakraWeb | Agensi Pengembangan Website & Aplikasi Web B2B Indonesia",
   description:
-    "Website sederhana dan menarik untuk kafe, toko, salon, bengkel, dan usaha lokal. Konsultasi gratis bersama Cakrawala Studio.",
+    "Partner digitalisasi bisnis Indonesia. Kami merancang website company profile, toko online terintegrasi QRIS, hingga aplikasi web kustom untuk UMKM sampai korporasi.",
   openGraph: {
-    title: "Cakrawala Studio — Website untuk Usaha Lokal",
+    title: "CakraWeb | Bangun Website & Sistem Web untuk Mendorong Pertumbuhan Bisnis",
     description:
-      "Bikin calon pelanggan lebih mudah menemukan usaha dan langsung menghubungimu.",
+      "Solusi pengembangan website, e-commerce, dan aplikasi web B2B berkinerja tinggi untuk UMKM, startup, dan perusahaan enterprise di Indonesia.",
     locale: "id_ID",
-    siteName: "Cakrawala Studio",
+    siteName: "CakraWeb",
     type: "website",
   },
   icons: {
@@ -35,8 +36,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${headingFont.variable} ${bodyFont.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="id"
+      className={`${spaceGrotesk.variable} ${dmSans.variable}`}
+    >
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap"
+        />
+      </head>
+      <body className="bg-white text-[#0F172A] antialiased selection:bg-[#FDF2F4] selection:text-[#8B1E2B]">
+        {children}
+      </body>
     </html>
   );
 }
